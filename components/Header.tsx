@@ -29,7 +29,7 @@ const Header: React.FC = () => {
       className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300
         ${isScrolled ? "py-3" : "py-5 md:py-7"}`}
     >
-      <div className="max-w-[95%] mx-auto ">
+      <div className="container mx-auto ">
         <div
           className={`flex items-center justify-between rounded-full border transition-all duration-300
             px-5 sm:px-8 py-3

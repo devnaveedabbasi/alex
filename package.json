@@ -9,9 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "aos": "^2.3.4",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3",
-    "aos": "^2.3.4"
+    "react-countup": "^6.5.3",
+    "react-dom": "^19.2.3"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

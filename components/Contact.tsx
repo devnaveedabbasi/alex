@@ -1,137 +1,200 @@
-import React from "react";
-import SectionHeading from "./SectionHeading";
+import React, { useState } from "react";
 
 const Contact: React.FC = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    service: "",
+    message: "",
+  });
+
+  const [focused, setFocused] = useState<string | null>(null);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = () => {
+    console.log("Form submitted:", formData);
+    alert("Thank you! Your message has been sent successfully.");
+  };
+
+ 
+
   return (
-    <div className="container mx-auto px-6">
-      <div className="flex flex-col lg:flex-row gap-16">
-        <div className="w-full lg:w-1/2">
-          <SectionHeading
-            badge="Contact"
-            title="Let's Build Something Meaningful."
-            subtitle="Ready to take your brand to the next level? Fill out the form or reach out directly via email."
-          />
+    <section id="contact" className="relative py-10 overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:64px_64px]" />
+      <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-pink-600/15 rounded-full blur-[150px] pointer-events-none" />
 
-          <div className="mt-12 space-y-8">
-            <div className="flex items-center space-x-6">
-              <div className="w-12 h-12 glass-card rounded-full flex items-center justify-center text-brand-accent">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold mb-1">
-                  Email
-                </p>
-                <a
-                  href="mailto:hello@alex.com"
-                  className="text-lg hover:text-brand-accent transition-colors"
-                >
-                  hello@alex.com
-                </a>
-              </div>
-            </div>
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        {/* Header */}
+        <div className="text-center max-w-4xl mx-auto mb-20 sm:mb-24">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-600/10 border border-purple-500/20 rounded-full mb-8">
+            <span className="w-2 h-2 bg-purple-500 rounded-full animate-pulse" />
+            <span className="text-sm font-bold uppercase tracking-wider text-purple-400">
+              Let's Work Together
+            </span>
+          </div>
+          
+          <h2 className="text-5xl sm:text-6xl lg:text-6xl font-black mb-8 leading-[1.05]">
+            Let's Create Something{" "}
+            <span className="block mt-2 bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
+              Extraordinary
+            </span>
+          </h2>
+          
+          <p className="text-md sm:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed">
+            Have a project in mind? I'd love to hear about it. Drop me a message and let's make it happen.
+          </p>
+        </div>
 
-            <div className="flex items-center space-x-6">
-              <div className="w-12 h-12 glass-card rounded-full flex items-center justify-center text-brand-accent">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                  />
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-              </div>
-              <div>
-                <p className="text-xs uppercase tracking-widest text-zinc-500 font-bold mb-1">
-                  Location
+        <div className="max-w-6xl mx-auto">
+       
+
+          {/* Contact Form - Bottom */}
+          <div className="relative">
+            <div className="absolute -inset-1 bg-gradient-to-r from-purple-600/20 via-pink-600/20 to-purple-600/20 rounded-3xl blur-xl" />
+            
+            <div className="relative bg-gradient-to-br from-zinc-900/90 to-zinc-900/70 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 sm:p-10 lg:p-12 shadow-2xl">
+              <div className="text-center mb-10">
+                <h3 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+                  Start Your Project
+                </h3>
+                <p className="text-zinc-400 text-lg">
+                  Fill out the form below and I'll get back to you within 24 hours
                 </p>
-                <p className="text-lg">San Francisco, CA / Remote</p>
+              </div>
+
+              <div className="space-y-6">
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-3">
+                    <label className="block text-sm font-bold text-zinc-300 uppercase tracking-wider">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      onFocus={() => setFocused("name")}
+                      onBlur={() => setFocused(null)}
+                      placeholder="John Doe"
+                      className={`w-full bg-zinc-900/60 border rounded-2xl px-6 py-4 text-white text-lg placeholder-zinc-600 focus:outline-none transition-all duration-300 ${
+                        focused === "name"
+                          ? "border-purple-500 shadow-lg shadow-purple-500/20 scale-[1.02]"
+                          : "border-white/10"
+                      }`}
+                    />
+                  </div>
+
+                  <div className="space-y-3">
+                    <label className="block text-sm font-bold text-zinc-300 uppercase tracking-wider">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      onFocus={() => setFocused("email")}
+                      onBlur={() => setFocused(null)}
+                      placeholder="john@company.com"
+                      className={`w-full bg-zinc-900/60 border rounded-2xl px-6 py-4 text-white text-lg placeholder-zinc-600 focus:outline-none transition-all duration-300 ${
+                        focused === "email"
+                          ? "border-purple-500 shadow-lg shadow-purple-500/20 scale-[1.02]"
+                          : "border-white/10"
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="block text-sm font-bold text-zinc-300 uppercase tracking-wider">
+                    Service Needed
+                  </label>
+                  <select
+                    name="service"
+                    value={formData.service}
+                    onChange={handleChange}
+                    onFocus={() => setFocused("service")}
+                    onBlur={() => setFocused(null)}
+                    className={`w-full bg-zinc-900/60 border rounded-2xl px-6 py-4 text-white text-lg focus:outline-none transition-all duration-300 appearance-none cursor-pointer ${
+                      focused === "service"
+                        ? "border-purple-500 shadow-lg shadow-purple-500/20 scale-[1.02]"
+                        : "border-white/10"
+                    }`}
+                  >
+                    <option value="">Select a service</option>
+                    <option value="content">Content Strategy</option>
+                    <option value="growth">Growth Marketing</option>
+                    <option value="brand">Brand Messaging</option>
+                    <option value="seo">SEO & Analytics</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div className="space-y-3">
+                  <label className="block text-sm font-bold text-zinc-300 uppercase tracking-wider">
+                    Tell Me About Your Project
+                  </label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    onFocus={() => setFocused("message")}
+                    onBlur={() => setFocused(null)}
+                    rows={6}
+                    placeholder="Describe your project, goals, and how I can help..."
+                    className={`w-full bg-zinc-900/60 border rounded-2xl px-6 py-4 text-white text-lg placeholder-zinc-600 focus:outline-none transition-all duration-300 resize-none ${
+                      focused === "message"
+                        ? "border-purple-500 shadow-lg shadow-purple-500/20 scale-[1.02]"
+                        : "border-white/10"
+                    }`}
+                  />
+                </div>
+
+                <button
+                  onClick={handleSubmit}
+                  className="group relative w-full overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold py-5 px-8 rounded-2xl transition-all duration-300 shadow-2xl shadow-purple-600/30 hover:shadow-purple-600/50 hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <span className="relative z-10 flex items-center justify-center gap-3 text-lg">
+                    Send Message
+                    <svg
+                      className="w-6 h-6 transition-transform group-hover:translate-x-2"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                  </span>
+                  
+                  <div className="absolute inset-0 bg-gradient-to-r from-pink-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </button>
+
+                <div className="flex items-center justify-center gap-6 pt-6 border-t border-white/5">
+                  <a href="mailto:hello@alex.com" className="text-sm text-zinc-400 hover:text-purple-400 transition-colors">
+                    hello@alex.com
+                  </a>
+                  <span className="w-1 h-1 bg-zinc-700 rounded-full" />
+                  <a href="tel:+1234567890" className="text-sm text-zinc-400 hover:text-purple-400 transition-colors">
+                    +1 (234) 567-890
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="w-full lg:w-1/2" data-aos="fade-left">
-          <form className="glass-card p-10 rounded-3xl space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-zinc-400">
-                  Full Name
-                </label>
-                <input
-                  type="text"
-                  placeholder="John Doe"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors"
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-zinc-400">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  placeholder="john@company.com"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-400">
-                Inquiry Type
-              </label>
-              <select className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors appearance-none">
-                <option>Content Strategy</option>
-                <option>Brand Messaging</option>
-                <option>Growth Consulting</option>
-                <option>Other</option>
-              </select>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-zinc-400">
-                Message
-              </label>
-              <textarea
-                rows={5}
-                placeholder="Tell me about your project..."
-                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-accent transition-colors resize-none"
-              ></textarea>
-            </div>
-
-            <button className="w-full py-4 bg-brand-accent hover:bg-brand-accent/90 text-white font-bold rounded-xl transition-all shadow-lg shadow-brand-accent/20">
-              Send Message
-            </button>
-          </form>
-        </div>
+      
       </div>
-    </div>
+    </section>
   );
 };
+
 
 export default Contact;

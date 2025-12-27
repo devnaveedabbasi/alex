@@ -22,18 +22,18 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen font-sans selection:bg-brand-accent/30 selection:text-white relative bg-brand-black">
+    <div className="min-h-screen  font-sans selection:bg-brand-accent/30 selection:text-white relative bg-brand-black">
       <Header />
       <main>
         <section id="home">
           <Hero />
         </section>
         
-        <section id="about" className="py-32 relative overflow-hidden">
+        <section id="about" className=" relative overflow-hidden">
           <About />
         </section>
         
-        <section id="services" className="py-32 bg-brand-dark/30 border-y border-white/5">
+        <section id="services" className="bg-brand-dark/30 border-y border-white/5">
           <Services />
         </section>
         
@@ -41,11 +41,11 @@ const App: React.FC = () => {
           <Skills />
         </section>
         
-        <section id="testimonials" className="py-32 bg-brand-dark/30 border-y border-white/5">
+        <section id="testimonials" className=" bg-brand-dark/30 border-y border-white/5">
           <Testimonials />
         </section>
         
-        <section id="contact" className="py-32">
+        <section id="contact" className="">
           <Contact />
         </section>
       </main>

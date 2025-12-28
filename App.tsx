@@ -22,7 +22,7 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen  font-sans selection:bg-brand-accent/30 selection:text-white relative bg-brand-black">
+    <div className="min-h-screen font-sans selection:bg-brand-accent/30 selection:text-white relative bg-brand-black">
       <Header />
       <main>
         <section id="home">
@@ -37,7 +37,7 @@ const App: React.FC = () => {
           <Services />
         </section>
         
-        <section id="expertise" className="py-32">
+        <section id="expertise" className="py-28">
           <Skills />
         </section>
         
@@ -49,6 +49,7 @@ const App: React.FC = () => {
           <Contact />
         </section>
       </main>
+
       <Footer />
     </div>
   );

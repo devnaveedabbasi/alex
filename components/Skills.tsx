@@ -41,7 +41,7 @@ const Skills: React.FC = () => {
   }, []);
 
   return (
-    <div className="container mx-auto px-6">
+    <div className="container max-w-7xl overflow-x-hidden mx-auto px-6">
       <div className="flex flex-col lg:flex-row gap-16">
         <div className="w-full lg:w-1/3">
           <div className="max-w-4xl mb-16 sm:mb-20">

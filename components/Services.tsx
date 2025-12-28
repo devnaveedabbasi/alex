@@ -305,7 +305,7 @@ const Services: React.FC = () => {
                 onMouseLeave={handleMouseLeave}
                 className="relative bg-gradient-to-br from-zinc-900/80 to-zinc-900/40 backdrop-blur-xl border border-white/5 rounded-3xl p-8 cursor-pointer overflow-hidden group"
                 style={{
-                  height: isActive ? "500px" : "300px",
+                  height: isActive ? "auto" : "300px",
                   transition: "height 0.4s cubic-bezier(0.16, 1, 0.3, 1)"
                 }}
               >

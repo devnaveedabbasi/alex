@@ -196,7 +196,7 @@ const Services: React.FC = () => {
   };
 
   return (
-    <section id="services" className="relative py-20 md:py-32 overflow-hidden">
+    <section id="services" className="relative py-10 overflow-hidden">
       {/* Animated Background Effects */}
       <motion.div 
         className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:64px_64px]"

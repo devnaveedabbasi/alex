@@ -339,7 +339,6 @@ const About: React.FC = () => {
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  whileHover="hover"
                   data-aos="zoom-in"
                   data-aos-delay={idx * 100}
                 >
@@ -441,7 +440,7 @@ const About: React.FC = () => {
                 
                 <div className="relative">
                   <motion.div 
-                    className="text-6xl font-black text-purple-500/20 mb-4 group-hover:text-purple-500/30 transition-colors"
+                    className="text-6xl font-black text-purple-500 mb-4 group-hover:text-purple-600 transition-colors"
                     whileHover={{ scale: 1.1 }}
                   >
                     {item.number}

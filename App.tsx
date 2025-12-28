@@ -12,7 +12,6 @@ import AOS from 'aos';
 
 const App: React.FC = () => {
   useEffect(() => {
-    // Initialize AOS after content is mounted
     AOS.init({
       duration: 800,
       once: false, // Changed to false for a more dynamic "perpetual" premium feel

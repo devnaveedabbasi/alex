@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 interface Service {
   id: string;
@@ -11,6 +12,28 @@ interface Service {
 
 const Services: React.FC = () => {
   const [activeService, setActiveService] = useState<string | null>(null);
+  const [isHoverEnabled, setIsHoverEnabled] = useState(true);
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  // Disable hover effects on mobile
+  useEffect(() => {
+    const checkIsMobile = () => {
+      setIsHoverEnabled(window.innerWidth > 768);
+    };
+
+    checkIsMobile();
+    window.addEventListener('resize', checkIsMobile);
+    
+    // Trigger animation after mount
+    const timer = setTimeout(() => {
+      setHasAnimated(true);
+    }, 100);
+    
+    return () => {
+      window.removeEventListener('resize', checkIsMobile);
+      clearTimeout(timer);
+    };
+  }, []);
 
   const services: Service[] = [
     {
@@ -87,122 +110,365 @@ const Services: React.FC = () => {
     }
   ];
 
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2
+      }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { 
+      y: 50, 
+      opacity: 0,
+      scale: 0.95
+    },
+    visible: {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      transition: {
+        duration: 0.6,
+        ease: [0.16, 1, 0.3, 1] // Custom ease curve for smooth animation
+      }
+    },
+    hover: {
+      y: -10,
+      scale: 1.02,
+      borderColor: "rgba(147, 51, 234, 0.5)",
+      boxShadow: "0 25px 50px rgba(147, 51, 234, 0.25)",
+      transition: {
+        duration: 0.3,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const featuresVariants = {
+    hidden: { 
+      height: 0, 
+      opacity: 0,
+      marginBottom: 0
+    },
+    visible: {
+      height: "auto",
+      opacity: 1,
+      marginBottom: 24,
+      transition: {
+        duration: 0.4,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const iconVariants = {
+    initial: { rotate: 0 },
+    hover: { 
+      rotate: 360,
+      transition: {
+        duration: 0.6,
+        ease: "easeInOut"
+      }
+    }
+  };
+
+  const handleMouseEnter = (id: string) => {
+    if (isHoverEnabled) {
+      setActiveService(id);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (isHoverEnabled) {
+      setActiveService(null);
+    }
+  };
+
+  const handleCardClick = (id: string) => {
+    if (!isHoverEnabled) {
+      setActiveService(activeService === id ? null : id);
+    }
+  };
+
   return (
-    <section id="services" className="relative py-10 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:64px_64px]" />
-      <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-pink-600/10 rounded-full blur-[150px] pointer-events-none" />
+    <section id="services" className="relative py-20 md:py-32 overflow-hidden">
+      {/* Animated Background Effects */}
+      <motion.div 
+        className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:64px_64px]"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      />
+      
+      <motion.div 
+        className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[150px] pointer-events-none"
+        animate={{
+          x: [0, 30, 0],
+          y: [0, -20, 0],
+        }}
+        transition={{
+          duration: 20,
+          repeat: Infinity,
+          ease: "linear"
+        }}
+      />
+      
+      <motion.div 
+        className="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-pink-600/10 rounded-full blur-[150px] pointer-events-none"
+        animate={{
+          x: [0, -20, 0],
+          y: [0, 20, 0],
+        }}
+        transition={{
+          duration: 25,
+          repeat: Infinity,
+          ease: "linear"
+        }}
+      />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         {/* Header */}
         <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
-          <span className="inline-block px-4 py-2 bg-purple-600/10 border border-purple-500/20 rounded-full text-sm font-bold uppercase tracking-wider text-purple-400 mb-6">
+          <motion.span 
+            className="inline-block px-4 py-2 bg-purple-600/10 border border-purple-500/20 rounded-full text-sm font-bold uppercase tracking-wider text-purple-400 mb-6"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            whileHover={{ scale: 1.05 }}
+          >
             Services
-          </span>
+          </motion.span>
           
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-[1.1]">
+          <motion.h2 
+            className="text-4xl sm:text-5xl lg:text-6xl font-black mb-6 leading-[1.1]"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+          >
             Solutions Tailored for{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
+            <motion.span 
+              className="bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent"
+              animate={{
+                backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
+              }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "linear"
+              }}
+              style={{
+                backgroundSize: "200% 200%",
+              }}
+            >
               Growth
-            </span>
-          </h2>
+            </motion.span>
+          </motion.h2>
           
-          <p className="text-lg sm:text-xl text-zinc-400 leading-relaxed">
+          <motion.p 
+            className="text-lg sm:text-xl text-zinc-400 leading-relaxed"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+          >
             Comprehensive marketing and content services designed to move the needle on your most important KPIs.
-          </p>
+          </motion.p>
         </div>
 
         {/* Services Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {services.map((service, index) => (
-            <div
-              key={service.id}
-              onMouseEnter={() => setActiveService(service.id)}
-              onMouseLeave={() => setActiveService(null)}
-              className="group relative bg-gradient-to-br from-zinc-900/80 to-zinc-900/40 backdrop-blur-xl border border-white/5 rounded-3xl p-8 hover:border-purple-500/30 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/10 cursor-pointer"
-              style={{ animationDelay: `${index * 100}ms` }}
-            >
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-600/0 to-pink-600/0 group-hover:from-purple-600/5 group-hover:to-pink-600/5 rounded-3xl transition-all duration-500" />
+        <motion.div 
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+          variants={containerVariants}
+          initial="hidden"
+          animate={hasAnimated ? "visible" : "hidden"}
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          {services.map((service, index) => {
+            const isActive = activeService === service.id;
+            
+            return (
+              <motion.div
+                key={service.id}
+                custom={index}
+                variants={cardVariants}
+                initial="hidden"
+                animate={hasAnimated ? "visible" : "hidden"}
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                whileHover={isHoverEnabled ? "hover" : undefined}
+                onClick={() => handleCardClick(service.id)}
+                onMouseEnter={() => handleMouseEnter(service.id)}
+                onMouseLeave={handleMouseLeave}
+                className="relative bg-gradient-to-br from-zinc-900/80 to-zinc-900/40 backdrop-blur-xl border border-white/5 rounded-3xl p-8 cursor-pointer overflow-hidden group"
+                style={{
+                  height: isActive ? "500px" : "300px",
+                  transition: "height 0.4s cubic-bezier(0.16, 1, 0.3, 1)"
+                }}
+              >
+                {/* Active Gradient Overlay */}
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-br from-purple-600/5 via-pink-600/5 to-purple-600/5 rounded-3xl"
+                  initial={false}
+                  animate={{ opacity: isActive ? 1 : 0 }}
+                  transition={{ duration: 0.3 }}
+                />
 
-              <div className="relative">
-                {/* Icon */}
-                <div className="mb-6 p-4 inline-flex bg-purple-600/10 rounded-2xl text-purple-400 group-hover:bg-purple-600/20 group-hover:scale-110 transition-all duration-500">
-                  {service.icon}
-                </div>
+                {/* Animated Border */}
+                <motion.div 
+                  className="absolute inset-0 rounded-3xl border-2 border-transparent"
+                  initial={false}
+                  animate={{ 
+                    borderColor: isActive ? 'rgba(147, 51, 234, 0.3)' : 'rgba(255, 255, 255, 0.05)'
+                  }}
+                  transition={{ duration: 0.3 }}
+                />
 
-                {/* Title */}
-                <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-purple-400 transition-colors duration-300">
-                  {service.title}
-                </h3>
+                <div className="relative h-full flex flex-col">
+                  {/* Icon */}
+                  <motion.div 
+                    className="mb-6 p-4 w-16 inline-flex bg-purple-600/10 rounded-2xl text-purple-400"
+                    variants={iconVariants}
+                    whileHover="hover"
+                    animate={isActive ? "hover" : "initial"}
+                  >
+                    {service.icon}
+                  </motion.div>
 
-                {/* Description */}
-                <p className="text-zinc-400 leading-relaxed mb-6">
-                  {service.description}
-                </p>
+                  {/* Title */}
+                  <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-purple-400 transition-colors duration-300">
+                    {service.title}
+                  </h3>
 
-                {/* Features List */}
-                <div className={`space-y-2 mb-6 overflow-hidden transition-all duration-500 ${
-                  activeService === service.id ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'
-                }`}>
-                  {service.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-center gap-2 text-sm text-zinc-500">
-                      <svg className="w-4 h-4 text-purple-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                      </svg>
-                      <span>{feature}</span>
+                  {/* Description */}
+                  <p className="text-zinc-400 leading-relaxed mb-6 flex-grow">
+                    {service.description}
+                  </p>
+
+                  {/* Features List */}
+                  <AnimatePresence mode="wait">
+                    {isActive && (
+                      <motion.div
+                        key="features"
+                        variants={featuresVariants}
+                        initial="hidden"
+                        animate="visible"
+                        exit="hidden"
+                        className="overflow-hidden"
+                      >
+                        <div className="space-y-2">
+                          {service.features.map((feature, idx) => (
+                            <motion.div 
+                              key={idx}
+                              className="flex items-center gap-2 text-sm text-zinc-500"
+                              initial={{ opacity: 0, x: -10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: idx * 0.1 }}
+                            >
+                              <svg className="w-4 h-4 text-purple-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                              </svg>
+                              <span>{feature}</span>
+                            </motion.div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Outcome Badge */}
+                  <div className="pt-6 border-t border-white/5 mt-auto">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <span className="text-xs uppercase tracking-wider text-purple-400 font-bold block mb-1">
+                          Expected Outcome
+                        </span>
+                        <p className="text-sm font-semibold text-white">
+                          {service.outcome}
+                        </p>
+                      </div>
+                      <motion.svg
+                        className="w-6 h-6 text-purple-400"
+                        animate={{ 
+                          x: isActive ? 0 : 5,
+                          opacity: isActive ? 1 : 0.5
+                        }}
+                        transition={{ duration: 0.3 }}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </motion.svg>
                     </div>
-                  ))}
-                </div>
-
-                {/* Outcome Badge */}
-                <div className="pt-6 border-t border-white/5">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <span className="text-xs uppercase tracking-wider text-purple-400 font-bold block mb-1">
-                        Expected Outcome
-                      </span>
-                      <p className="text-sm font-semibold text-white">
-                        {service.outcome}
-                      </p>
-                    </div>
-                    <svg
-                      className={`w-6 h-6 text-purple-400 transition-all duration-300 ${
-                        activeService === service.id ? 'translate-x-0 opacity-100' : 'translate-x-2 opacity-0'
-                      }`}
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
                   </div>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
+
+                {/* Hover Indicator */}
+                <motion.div 
+                  className="absolute bottom-4 right-4 text-xs text-purple-400 font-medium"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: isActive ? 1 : 0 }}
+                >
+                  {isHoverEnabled ? 'Hovering' : 'Tap for details'}
+                </motion.div>
+              </motion.div>
+            );
+          })}
+        </motion.div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 sm:mt-20 text-center">
-          <p className="text-zinc-400 mb-6 text-lg">
-            Need a custom solution tailored to your specific needs?
-          </p>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold rounded-2xl transition-all duration-300 shadow-lg shadow-purple-600/30 hover:shadow-xl hover:shadow-purple-600/50 hover:scale-105"
+        <motion.div 
+          className="mt-16 sm:mt-20 text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+        >
+          <motion.p 
+            className="text-zinc-400 mb-6 text-lg"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.7 }}
           >
-            <span>Discuss Your Project</span>
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            Need a custom solution tailored to your specific needs?
+          </motion.p>
+          <motion.a
+            href="#contact"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold rounded-2xl transition-all duration-300 shadow-lg shadow-purple-600/30 hover:shadow-xl hover:shadow-purple-600/50 relative overflow-hidden group"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.9 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <motion.span
+              className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0"
+              initial={{ x: "-100%" }}
+              whileHover={{ x: "100%" }}
+              transition={{ duration: 0.6 }}
+            />
+            <span className="relative z-10">Discuss Your Project</span>
+            <motion.svg 
+              className="w-5 h-5 relative z-10"
+              fill="none" 
+              viewBox="0 0 24 24" 
+              stroke="currentColor"
+              animate={{ x: [0, 5, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-          </a>
-        </div>
+            </motion.svg>
+          </motion.a>
+        </motion.div>
       </div>
     </section>
   );
 };
-
 
 export default Services;
